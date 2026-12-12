@@ -1,6 +1,5 @@
 {
   "about": "Docker containers and OrbStack on this Mac",
-  "base": "mlx-community/Qwen3.5-0.8B-bf16",
   "commands": [
     {
       "about": "running containers",
@@ -13,7 +12,7 @@
         "running"
       ],
       "run": [
-        "/usr/local/bin/docker",
+        "docker",
         "--host",
         "{socket}",
         "ps",
@@ -31,7 +30,7 @@
         "any"
       ],
       "run": [
-        "/usr/local/bin/docker",
+        "docker",
         "--host",
         "{socket}",
         "ps",
@@ -44,7 +43,7 @@
       "about": "downloaded images",
       "name": "images",
       "run": [
-        "/usr/local/bin/docker",
+        "docker",
         "--host",
         "{socket}",
         "images"
@@ -61,7 +60,7 @@
         "running"
       ],
       "run": [
-        "/usr/local/bin/docker",
+        "docker",
         "--host",
         "{socket}",
         "stats",
@@ -74,7 +73,7 @@
       "about": "disk space Docker uses",
       "name": "space",
       "run": [
-        "/usr/local/bin/docker",
+        "docker",
         "--host",
         "{socket}",
         "system",
@@ -85,7 +84,7 @@
       "about": "a container's recent output",
       "name": "logs",
       "run": [
-        "/usr/local/bin/docker",
+        "docker",
         "--host",
         "{socket}",
         "logs",
@@ -97,10 +96,9 @@
     },
     {
       "about": "start a container",
-      "change": true,
       "name": "start",
       "run": [
-        "/usr/local/bin/docker",
+        "docker",
         "--host",
         "{socket}",
         "start",
@@ -110,10 +108,9 @@
     },
     {
       "about": "stop a container",
-      "change": true,
       "name": "stop",
       "run": [
-        "/usr/local/bin/docker",
+        "docker",
         "--host",
         "{socket}",
         "stop",
@@ -123,10 +120,9 @@
     },
     {
       "about": "restart a container",
-      "change": true,
       "name": "restart",
       "run": [
-        "/usr/local/bin/docker",
+        "docker",
         "--host",
         "{socket}",
         "restart",
@@ -138,7 +134,7 @@
       "about": "whether OrbStack is running",
       "name": "status",
       "run": [
-        "/usr/local/bin/orb",
+        "orb",
         "status"
       ]
     },
@@ -146,25 +142,23 @@
       "about": "OrbStack Linux machines",
       "name": "machines",
       "run": [
-        "/usr/local/bin/orb",
+        "orb",
         "list"
       ]
     },
     {
       "about": "start OrbStack itself",
-      "change": true,
       "name": "open",
       "run": [
-        "/usr/local/bin/orb",
+        "orb",
         "start"
       ]
     },
     {
       "about": "stop OrbStack itself",
-      "change": true,
       "name": "quit",
       "run": [
-        "/usr/local/bin/orb",
+        "orb",
         "stop"
       ]
     }
@@ -254,7 +248,7 @@
   "kind": "cli",
   "lists": {
     "any": [
-      "/usr/local/bin/docker",
+      "docker",
       "--host",
       "{socket}",
       "ps",
@@ -263,7 +257,7 @@
       "{{.Names}}"
     ],
     "running": [
-      "/usr/local/bin/docker",
+      "docker",
       "--host",
       "{socket}",
       "ps",
@@ -279,6 +273,13 @@
     "orbstack"
   ],
   "off": "Docker isn't running. Try: start OrbStack",
+  "route": {
+    "about": "containers and images running on this computer",
+    "examples": [
+      "is the redis container up"
+    ],
+    "group": "look-up"
+  },
   "words": [
     "docker",
     "container",

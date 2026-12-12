@@ -1,6 +1,5 @@
 {
   "about": "Choose what a Raycast widget shows, from a fixed list",
-  "base": "mlx-community/Qwen3.5-0.8B-bf16",
   "examples": [
     [
       "how much charge is left, and free space",
@@ -42,5 +41,6 @@
   "instructions": "You choose what a widget shows. Pick from this list only:\nLIST\nReply with the names, separated by commas. If nothing on the list fits, reply none.",
   "kind": "tool",
   "name": "widget-maker",
+  "own": "widget",
   "use": "whittle widget \"battery and disk\""
 }

@@ -1,6 +1,5 @@
 {
   "about": "this Mac: its sound, screen, sleep, battery, storage and speed",
-  "base": "mlx-community/Qwen3.5-0.8B-bf16",
   "commands": [
     {
       "about": "battery left",
@@ -77,43 +76,43 @@
     },
     {
       "about": "set the volume to a number",
-      "change": true,
-      "name": "volume"
+      "name": "volume",
+      "own": "actions"
     },
     {
       "about": "turn the volume up",
-      "change": true,
-      "name": "louder"
+      "name": "louder",
+      "own": "actions"
     },
     {
       "about": "turn the volume down",
-      "change": true,
-      "name": "quieter"
+      "name": "quieter",
+      "own": "actions"
     },
     {
       "about": "turn the sound off",
-      "change": true,
-      "name": "mute"
+      "name": "mute",
+      "own": "actions"
     },
     {
       "about": "turn the sound back on",
-      "change": true,
-      "name": "unmute"
+      "name": "unmute",
+      "own": "actions"
     },
     {
       "about": "keep the Mac awake",
-      "change": true,
-      "name": "awake"
+      "name": "awake",
+      "own": "actions"
     },
     {
       "about": "stop keeping it awake",
-      "change": true,
-      "name": "sleep"
+      "name": "sleep",
+      "own": "actions"
     },
     {
       "about": "turn the screen off",
-      "change": true,
-      "name": "screen"
+      "name": "screen",
+      "own": "actions"
     }
   ],
   "examples": [
@@ -271,6 +270,15 @@
     "ports",
     "vpn"
   ],
+  "route": {
+    "about": "this computer itself: battery, speed, what's using it, disk space, ports in use, VPN, sound, screen, sleep",
+    "examples": [
+      "is my laptop nearly out of juice",
+      "who's hogging port 8080",
+      "what's making the fan spin"
+    ],
+    "group": "look-up"
+  },
   "words": [
     "mac",
     "laptop",

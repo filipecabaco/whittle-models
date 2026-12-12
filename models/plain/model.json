@@ -21,6 +21,18 @@
   "kind": "text",
   "name": "plain",
   "only": "text",
+  "route": {
+    "asks": [
+      "plain words",
+      "plain english",
+      "plain language",
+      "simpler words",
+      "less jargon",
+      "without jargon",
+      "without the jargon"
+    ],
+    "group": "words"
+  },
   "score": [14,14],
   "size": "medium"
 }

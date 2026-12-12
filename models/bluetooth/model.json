@@ -1,6 +1,5 @@
 {
   "about": "Bluetooth devices",
-  "base": "mlx-community/Qwen3.5-0.8B-bf16",
   "commands": [
     {
       "about": "devices connected now",
@@ -88,6 +87,14 @@
     "headphone",
     "headphones"
   ],
+  "route": {
+    "about": "headphones, mouse and other Bluetooth devices, and their battery",
+    "examples": [
+      "are my airpods connected",
+      "how charged is my keyboard"
+    ],
+    "group": "look-up"
+  },
   "words": [
     "bluetooth",
     "mouse",

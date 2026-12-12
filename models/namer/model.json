@@ -1,6 +1,5 @@
 {
   "about": "Suggest playful names for a project",
-  "base": "mlx-community/Qwen3.5-0.8B-bf16",
   "examples": [
     [
       "an app that reminds you to drink water",
@@ -17,5 +16,20 @@
   ],
   "instructions": "Invent three short, playful project names for the idea. One word each, separated by commas.",
   "kind": "text",
-  "name": "namer"
+  "name": "namer",
+  "requests": [
+    "Name a project that resizes images",
+    "What should I call my cheese database?",
+    "Suggest a name for a bot that waters plants",
+    "Project name ideas for a birthday email service",
+    "Come up with a name for my app",
+    "Think of a playful name for a photo tool"
+  ],
+  "route": {
+    "about": "ideas for what to call a project",
+    "examples": [
+      "what could I call my weather thing"
+    ],
+    "group": "words"
+  }
 }

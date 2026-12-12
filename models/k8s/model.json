@@ -1,6 +1,5 @@
 {
   "about": "the local Kubernetes cluster on this Mac",
-  "base": "mlx-community/Qwen3.5-0.8B-bf16",
   "commands": [
     {
       "about": "pods",
@@ -13,7 +12,7 @@
         "pod"
       ],
       "run": [
-        "/usr/local/bin/kubectl",
+        "kubectl",
         "--context",
         "{context}",
         "--request-timeout=10s",
@@ -35,7 +34,7 @@
         "pod"
       ],
       "run": [
-        "/usr/local/bin/kubectl",
+        "kubectl",
         "--context",
         "{context}",
         "--request-timeout=10s",
@@ -58,7 +57,7 @@
         "deployment"
       ],
       "run": [
-        "/usr/local/bin/kubectl",
+        "kubectl",
         "--context",
         "{context}",
         "--request-timeout=10s",
@@ -71,7 +70,7 @@
       "about": "services and ports",
       "name": "services",
       "run": [
-        "/usr/local/bin/kubectl",
+        "kubectl",
         "--context",
         "{context}",
         "--request-timeout=10s",
@@ -84,7 +83,7 @@
       "about": "the cluster's nodes",
       "name": "nodes",
       "run": [
-        "/usr/local/bin/kubectl",
+        "kubectl",
         "--context",
         "{context}",
         "--request-timeout=10s",
@@ -98,7 +97,7 @@
       "about": "recent events and warnings",
       "name": "events",
       "run": [
-        "/usr/local/bin/kubectl",
+        "kubectl",
         "--context",
         "{context}",
         "--request-timeout=10s",
@@ -112,7 +111,7 @@
       "about": "processor and memory pods use",
       "name": "usage",
       "run": [
-        "/usr/local/bin/kubectl",
+        "kubectl",
         "--context",
         "{context}",
         "--request-timeout=10s",
@@ -125,7 +124,7 @@
       "about": "a pod's recent output",
       "name": "logs",
       "run": [
-        "/usr/local/bin/kubectl",
+        "kubectl",
         "--context",
         "{context}",
         "--request-timeout=10s",
@@ -139,10 +138,9 @@
     },
     {
       "about": "restart a deployment",
-      "change": true,
       "name": "restart",
       "run": [
-        "/usr/local/bin/kubectl",
+        "kubectl",
         "--context",
         "{context}",
         "--request-timeout=10s",
@@ -157,11 +155,10 @@
     },
     {
       "about": "change how many copies of a deployment run",
-      "change": true,
       "count": true,
       "name": "scale",
       "run": [
-        "/usr/local/bin/kubectl",
+        "kubectl",
         "--context",
         "{context}",
         "--request-timeout=10s",
@@ -249,7 +246,7 @@
   "kind": "cli",
   "lists": {
     "deployment": [
-      "/usr/local/bin/kubectl",
+      "kubectl",
       "--context",
       "{context}",
       "--request-timeout=10s",
@@ -261,7 +258,7 @@
       "custom-columns=A:.metadata.namespace,B:.metadata.name"
     ],
     "pod": [
-      "/usr/local/bin/kubectl",
+      "kubectl",
       "--context",
       "{context}",
       "--request-timeout=10s",
@@ -283,6 +280,13 @@
     "pods"
   ],
   "off": "The local Kubernetes cluster isn't running. Check that OrbStack is open, with Kubernetes turned on in its settings.",
+  "route": {
+    "about": "pods, deployments and events in the local cluster",
+    "examples": [
+      "any pods crashing"
+    ],
+    "group": "look-up"
+  },
   "words": [
     "k8s",
     "kubernetes",

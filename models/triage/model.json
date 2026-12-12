@@ -43,6 +43,12 @@
   "instructions": "Sort the message. Reply with one word: bug if something's broken, feature if they want something new, question if they're asking how, or thanks if they only say it's good.",
   "kind": "text",
   "name": "triage",
+  "route": {
+    "asks": [
+      "triage"
+    ],
+    "group": "words"
+  },
   "score": [20,20],
   "size": "medium"
 }

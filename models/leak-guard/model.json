@@ -1,6 +1,5 @@
 {
   "about": "Say whether words in a text are private, before it's shared",
-  "base": "mlx-community/Qwen3.5-0.8B-bf16",
   "examples": [
     [
       "Text: Ask Maria about the Acme invoice.\nMarked: Maria",
@@ -48,5 +47,7 @@
     }
   ],
   "name": "leak-guard",
+  "own": "clean",
+  "route": { "group": "data" },
   "use": "whittle clean < notes.txt"
 }
