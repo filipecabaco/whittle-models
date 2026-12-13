@@ -1,0 +1,35 @@
+{
+  "base": "mlx-community/Qwen3.5-0.8B-bf16",
+  "files": {
+    "adapter_config.json": {
+      "sha256": "253835d1a2d20b788e9cc5fa4c4716807ab16ff1856071e67e0a8f0eec18fa91",
+      "size": 261,
+      "url": "https://github.com/filipecabaco/whittle-models/releases/download/adapter-schedule-3e5beeeb/adapter_config.json"
+    },
+    "adapters.safetensors": {
+      "sha256": "3e5beeebd714fa43381e8b7ceb4f2b8790064499276b44f94b0081176fb11730",
+      "size": 7230449,
+      "url": "https://github.com/filipecabaco/whittle-models/releases/download/adapter-schedule-3e5beeeb/adapters.safetensors"
+    }
+  },
+  "fits": "22239ff462bb6c74",
+  "score": {
+    "after": {
+      "right": 19,
+      "through": 0,
+      "wrong": 6
+    },
+    "before": {
+      "right": 18,
+      "through": 0,
+      "wrong": 6
+    },
+    "rules": {
+      "right": 16,
+      "wrong": 6
+    },
+    "tests": 26
+  },
+  "trained": "2026-12-12"
+}
+

@@ -1,0 +1,35 @@
+{
+  "base": "mlx-community/Qwen3.5-0.8B-bf16",
+  "files": {
+    "adapter_config.json": {
+      "sha256": "253835d1a2d20b788e9cc5fa4c4716807ab16ff1856071e67e0a8f0eec18fa91",
+      "size": 261,
+      "url": "https://github.com/filipecabaco/whittle-models/releases/download/adapter-timezone-11fae2f3/adapter_config.json"
+    },
+    "adapters.safetensors": {
+      "sha256": "11fae2f34fa7c4f77f9f6bd6e3d289b2777b7955d07a8fe2a2938a5716d87603",
+      "size": 7230449,
+      "url": "https://github.com/filipecabaco/whittle-models/releases/download/adapter-timezone-11fae2f3/adapters.safetensors"
+    }
+  },
+  "fits": "af7e2c5f864ac83e",
+  "score": {
+    "after": {
+      "right": 22,
+      "through": 0,
+      "wrong": 0
+    },
+    "before": {
+      "right": 22,
+      "through": 0,
+      "wrong": 0
+    },
+    "rules": {
+      "right": 17,
+      "wrong": 10
+    },
+    "tests": 27
+  },
+  "trained": "2026-12-12"
+}
+

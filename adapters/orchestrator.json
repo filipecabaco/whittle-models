@@ -1,0 +1,76 @@
+{
+  "base": "mlx-community/Qwen3.5-4B-MLX-4bit",
+  "files": {
+    "adapter_config.json": {
+      "sha256": "16322fc4aa3e263794ea16ff12b1a5d2665fb718b6c8bea33e78f2bd2013fe5f",
+      "size": 284,
+      "url": "https://github.com/filipecabaco/whittle-models/releases/download/adapter-orchestrator-9c6365ab/adapter_config.json"
+    },
+    "adapters.safetensors": {
+      "sha256": "9c6365abd94d1a0d0345975dd080706a6951bc1146a503bb4415c36639af97be",
+      "size": 16247920,
+      "url": "https://github.com/filipecabaco/whittle-models/releases/download/adapter-orchestrator-9c6365ab/adapters.safetensors"
+    }
+  },
+  "fits": "7f81ea9968903ba6",
+  "score": {
+    "compound": {
+      "decider": {
+        "median_ms": 401,
+        "of": 21,
+        "p90_ms": 677,
+        "right": 3
+      },
+      "trained": {
+        "median_ms": 2563,
+        "of": 21,
+        "p90_ms": 5950,
+        "right": 13
+      },
+      "untrained": {
+        "median_ms": 2340,
+        "of": 21,
+        "p90_ms": 5318,
+        "right": 14
+      }
+    },
+    "routing": {
+      "decider": {
+        "median_ms": 622,
+        "of": 595,
+        "p90_ms": 661,
+        "right": 506
+      },
+      "trained": {
+        "median_ms": 2040,
+        "of": 595,
+        "p90_ms": 2991,
+        "right": 533
+      },
+      "untrained": {
+        "median_ms": 2181,
+        "of": 595,
+        "p90_ms": 5342,
+        "right": 446
+      }
+    }
+  },
+  "specialists": [
+    "bluetooth",
+    "docker",
+    "k8s",
+    "mac",
+    "schedule",
+    "timezone",
+    "emoji",
+    "namer",
+    "plain",
+    "triage",
+    "jq",
+    "leak-guard",
+    "to-json",
+    "shell-helper"
+  ],
+  "trained": "2026-12-13"
+}
+
