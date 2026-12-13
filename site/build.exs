@@ -38,7 +38,8 @@ defmodule Site do
     [
       Enum.any?(files, &String.starts_with?(&1, "lab/")) && "a lab",
       Enum.any?(files, &String.starts_with?(&1, "skills/")) && "its own skills",
-      "tests.json" in files && "tests"
+      "tests.json" in files && "tests",
+      is_map(e["adapter"]) && "a shared adapter, so its tiny reader works from the first request"
     ]
     |> Enum.filter(&is_binary/1)
     |> case do
@@ -65,6 +66,8 @@ html =
       repo: repo,
       commit: commit,
       format: data["format"] || 1,
+      # The orchestrator's shared adapter, if the index pins one.
+      orchestrator: data["orchestrator"],
       # Changes when the CSS or script does, so a browser doesn't keep an old copy.
       v: :crypto.hash(:sha256, css <> js) |> Base.encode16(case: :lower) |> binary_part(0, 8)
     ],

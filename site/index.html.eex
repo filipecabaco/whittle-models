@@ -44,7 +44,7 @@
       <div class="wrap">
         <div class="head">
           <h1>Shared models.</h1>
-          <p class="lede"><%= length(@models) %> models anyone can add to <a href="https://filipecabaco.github.io/whittle/">Whittle</a>. Each is pinned to a commit and the SHA-256 of every file in it, so what you add is what's listed here. <code>whittle setup</code> offers the starter set from them.</p>
+          <p class="lede"><%= length(@models) %> models anyone can add to <a href="https://filipecabaco.github.io/whittle/">Whittle</a>. Each is pinned to a commit and the SHA-256 of every file in it, so what you add is what's listed here. <code>whittle setup</code> offers the starter set from them<%= if @orchestrator do %>, with the orchestrator's adapter, trained <%= Site.h(@orchestrator["trained"]) %> for its specialists<% end %>.</p>
         </div>
         <pre class="code"><button class="copy" type="button" data-copy="whittle search">Copy</button>whittle search          <span class="dim"># what's here, from the terminal</span>
 whittle add NAME        <span class="dim"># shows what it runs, and asks</span></pre>
@@ -80,7 +80,8 @@ whittle add NAME        <span class="dim"># shows what it runs, and asks</span><
   lab/         the program that tries each answer
   skills/      its own skills, each with a SKILL.md
   tests.json   its tests: a request, and what tries the answer
-  README.md    anything else to say about it</pre>
+  README.md    anything else to say about it
+adapters/NAME.json  the pin of an adapter shared with it</pre>
       </div>
       <div class="wrap">
         <ol class="steps">
@@ -104,6 +105,7 @@ whittle add NAME        <span class="dim"># shows what it runs, and asks</span><
               <li>The index names a commit and the SHA-256 of every file.</li>
               <li>A file that's changed since isn't added.</li>
               <li>A model in a newer format than your Whittle reads is refused, and it says to update.</li>
+              <li>A shared adapter is weights only, from a release, checked by size and SHA-256 before it's kept.</li>
             </ul>
           </div>
           <div>

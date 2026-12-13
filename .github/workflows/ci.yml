@@ -49,7 +49,12 @@ jobs:
         env:
           WHITTLE_REF: ${{ inputs.whittle_ref }}
         run: |
-          has_models() { "$1" models 2>&1 | grep -q "whittle models check"; }
+          # One that checks models, and, once adapters/ pins any, one that checks adapters too:
+          # an older Whittle would leave them out of the index without a word.
+          has_models() {
+            "$1" models 2>&1 | grep -q "whittle models check" || return 1
+            [ ! -d adapters ] || "$1" models 2>&1 | grep -q "whittle models adapter"
+          }
 
           if [ -z "$WHITTLE_REF" ]; then
             curl -fsSL https://filipecabaco.github.io/whittle/install.sh | sh
@@ -58,7 +63,7 @@ jobs:
               echo "Checking with Whittle $("$HOME/.local/bin/whittle" version)."
               exit 0
             fi
-            echo "::notice::Whittle $("$HOME/.local/bin/whittle" version) has no 'whittle models' yet, so it's built from filipecabaco/whittle's main."
+            echo "::notice::Whittle $("$HOME/.local/bin/whittle" version) has no 'whittle models' yet, or none that checks adapters, so it's built from filipecabaco/whittle's main."
             WHITTLE_REF=main
           fi
 
@@ -76,20 +81,24 @@ jobs:
           printf '#!/bin/sh\ncd "%s" && MIX_ENV=prod exec mix run --no-start --no-compile -e "Whittle.CLI.main(System.argv())" -- "$@"\n' "$src" > "$RUNNER_TEMP/bin/whittle"
           chmod 755 "$RUNNER_TEMP/bin/whittle"
           if ! has_models "$RUNNER_TEMP/bin/whittle"; then
-            echo "::error::filipecabaco/whittle at $WHITTLE_REF has no 'whittle models' either. Push Whittle's change first."
+            echo "::error::filipecabaco/whittle at $WHITTLE_REF has no 'whittle models', or none that checks adapters, either. Push Whittle's change first."
             exit 1
           fi
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
           echo "Checking with Whittle built from $WHITTLE_REF, $(git -C "$src" rev-parse --short HEAD)."
 
       # Each as `whittle add` would check it, with no key in any of its text, and its
-      # tests.json run where that needs no model. Paths are absolute: Whittle from
-      # source runs from where it was built.
+      # tests.json run where that needs no model. And each adapter's pin in adapters/:
+      # its fields, a base Whittle shares adapters for, a GitHub release address and
+      # SHA-256 for each file, a score that passed its gate, and whether it still fits.
+      # Paths are absolute: Whittle from source runs from where it was built.
       - name: Check every model
         run: whittle models check "$GITHUB_WORKSPACE"
 
       # Pinned to the commit that last changed each, read back from Git, and those
-      # listed from other repositories downloaded and checked too.
+      # listed from other repositories downloaded and checked too. Each adapter
+      # pinned is downloaded from its release, as Whittle downloads it, and its size
+      # and SHA-256 checked, so the index never points at an asset that isn't there.
       - name: Pin them in the index
         run: whittle models pin "$GITHUB_WORKSPACE" --out "$GITHUB_WORKSPACE/_site/index.json" --online
 
