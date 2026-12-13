@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shared models for Whittle</title>
+  <meta name="description" content="The models anyone can add to Whittle, each checked by Whittle and pinned to a commit and the SHA-256 of every file.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17130F" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://filipecabaco.github.io/whittle-models/">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=<%= @v %>">
+  <script>
+    // Before anything is drawn, so a chosen theme doesn't flash.
+    try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+    document.documentElement.classList.add("js");
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="nav">
+    <a class="brand" href="https://filipecabaco.github.io/whittle/" aria-label="Whittle">
+      <svg class="logo" viewBox="0 -2 81 19" aria-hidden="true"><path class="logo-mark" d="M0 0H10L17 7V17H0Z"/><path class="logo-chip" d="M11.6 -1.6H18.6V5.4Z"/><g transform="translate(24 0)"><path d="M0 5H2.6V14.4H4.6V8H7.2V14.4H9.2V5H11.8V14.4L9.2 17H2.6L0 14.4Z"/><path d="M13.3 2.6L15.9 0V17H13.3Z"/><path d="M15.9 5H19.3L21.9 7.6V17H19.3V7.6H15.9Z"/><path d="M23.4 5H26V17H23.4Z"/><path d="M24.7 0.2L26.3 1.8L24.7 3.4L23.1 1.8Z"/><path d="M28.7 2.6L31.3 0V14.4H33.9V17H31.3L28.7 14.4Z"/><path d="M36.6 2.6L39.2 0V14.4H41.8V17H39.2L36.6 14.4Z"/><path d="M27.5 5H41.8V7.6H27.5Z"/><path d="M43.3 2.6L45.9 0V17H43.3Z"/><path fill-rule="evenodd" d="M47.4 7.6L50 5H53.4L56 7.6V12H50V14.4H56V17H50L47.4 14.4Z M50 7.6H53.4V9.6H50Z"/></g></svg>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#models">Models</a>
+      <a href="#share">Share one</a>
+      <a href="#trust">What's checked</a>
+    </nav>
+    <div class="nav-end">
+      <button class="theme" type="button" aria-label="Switch between light and dark" title="Light or dark">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16z"/><path d="M10 2a8 8 0 0 1 0 16" fill="none"/></svg>
+      </button>
+      <a class="gh" href="https://github.com/<%= Site.h(@repo) %>">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band wood" id="models">
+      <div class="wrap">
+        <div class="head">
+          <h1>Shared models.</h1>
+          <p class="lede"><%= length(@models) %> models anyone can add to <a href="https://filipecabaco.github.io/whittle/">Whittle</a>. Each is pinned to a commit and the SHA-256 of every file in it, so what you add is what's listed here. <code>whittle setup</code> offers the starter set from them.</p>
+        </div>
+        <pre class="code"><button class="copy" type="button" data-copy="whittle search">Copy</button>whittle search          <span class="dim"># what's here, from the terminal</span>
+whittle add NAME        <span class="dim"># shows what it runs, and asks</span></pre>
+        <div class="search">
+          <label class="vh" for="q">Search shared models</label>
+          <input id="q" type="search" placeholder="Search shared models" autocomplete="off">
+        </div>
+        <div id="gallery" class="gallery">
+          <%= for e <- @models do %>
+          <article class="card" data-words="<%= Site.h(String.downcase("#{e["name"]} #{e["about"]} #{e["kind"]}")) %>">
+            <div class="card-top"><code><%= Site.h(e["name"]) %></code><span class="kind"><%= Site.h(e["kind"]) %></span></div>
+            <p><%= Site.h(Site.sentence(e["about"])) %></p>
+            <% has = Site.has(e) %><%= if has != "" do %><p class="has"><%= Site.h(has) %></p><% end %>
+            <div class="card-foot">
+              <a href="https://github.com/<%= Site.h(e["repo"]) %>/tree/<%= Site.h(e["commit"]) %>/<%= Site.h(Path.dirname(e["path"])) %>">by <%= Site.h(e["author"]) %> · <%= Site.h(String.slice(e["commit"], 0, 7)) %></a>
+              <button class="copy" type="button" data-copy="whittle add <%= Site.h(e["name"]) %>">whittle add <%= Site.h(e["name"]) %></button>
+            </div>
+          </article>
+          <% end %>
+        </div>
+        <p class="empty" id="none" role="status" hidden>No shared model matches that. Try fewer words.</p>
+      </div>
+    </section>
+
+    <section class="band" id="share">
+      <div class="wrap split">
+        <div class="head">
+          <h2>Share one.</h2>
+          <p>A model is a folder in <code>models/</code>. Only <code>model.json</code> is required. Open a pull request that adds yours, and CI checks it with Whittle, as <code>whittle add</code> would.</p>
+        </div>
+        <pre class="code">models/NAME/
+  model.json   what it's for, its harness, its route
+  lab/         the program that tries each answer
+  skills/      its own skills, each with a SKILL.md
+  tests.json   its tests: a request, and what tries the answer
+  README.md    anything else to say about it</pre>
+      </div>
+      <div class="wrap">
+        <ol class="steps">
+          <li><h3>Check it</h3><p><code>whittle verify models/NAME/</code> checks one, and <code>whittle models check .</code> checks them all, as CI does.</p></li>
+          <li><h3>Propose it</h3><p>A pull request that adds <code>models/NAME/</code>. Or <code>whittle publish NAME</code> keeps it in your own repository and asks for it to be listed in <code>listed.json</code>.</p></li>
+          <li><h3>It's pinned</h3><p>Once it's merged, CI runs <code>whittle models pin</code>: it's listed at the commit that last changed it, with the SHA-256 of every file.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" id="trust">
+      <div class="wrap">
+        <div class="head">
+          <h2>Listed isn't trusted.</h2>
+          <p>Anyone can propose a model, so Whittle checks each one again when it's added, and asks.</p>
+        </div>
+        <div class="asks-grid">
+          <div>
+            <h3>Pinned</h3>
+            <ul class="ticks">
+              <li>The index names a commit and the SHA-256 of every file.</li>
+              <li>A file that's changed since isn't added.</li>
+              <li>A model in a newer format than your Whittle reads is refused, and it says to update.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Checked twice</h3>
+            <ul class="ticks">
+              <li>CI runs the same checks as <code>whittle add</code>, with the latest Whittle.</li>
+              <li>No key or password in any of its text.</li>
+              <li>Tests that need no model are run, such as a clock's rules.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Asked first</h3>
+            <ul class="ticks">
+              <li><code>whittle add</code> shows every command it could run, and what its lab runs and installs.</li>
+              <li>A lab is someone else's code. It runs in a sandbox, and is only agreed to in a terminal.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>Built from <a href="https://github.com/<%= Site.h(@repo) %>/commit/<%= Site.h(@commit) %>"><%= Site.h(String.slice(@commit, 0, 7)) %></a>. The index: <a href="index.json">index.json</a>, format <%= @format %>.</p>
+      <a href="https://filipecabaco.github.io/whittle/">Whittle</a>
+      <a href="https://github.com/<%= Site.h(@repo) %>">GitHub</a>
+    </div>
+  </footer>
+  <script src="app.js?v=<%= @v %>"></script>
+</body>
+</html>

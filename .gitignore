@@ -1,0 +1,4 @@
+# Built by CI: the index and the site.
+/_site/
+/index.json
+.DS_Store

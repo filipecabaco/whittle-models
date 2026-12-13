@@ -1,0 +1,118 @@
+# Checks every model with Whittle, on every push and pull request. On main, once
+# they pass, it pins each in index.json and puts it, with a page listing them, on
+# GitHub Pages: https://filipecabaco.github.io/whittle-models/index.json is what
+# `whittle search`, `whittle add` and `whittle setup` read.
+#
+# The checks are Whittle's own (`whittle models check` and `whittle models pin`),
+# from its latest release, so they're the ones `whittle add` makes. A release
+# without them yet, from before they were added, has Whittle built from the
+# source of filipecabaco/whittle's main instead.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Once a week too, so what's published has been checked by the latest Whittle.
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      whittle_ref:
+        description: "Check with Whittle built from this branch, tag or commit of filipecabaco/whittle, not its latest release"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    # Whittle runs on Apple silicon only.
+    runs-on: macos-15
+    steps:
+      # node24, checked for v7.0.1 on 2026-12-13.
+      - uses: actions/checkout@v7
+        with:
+          # Each model is pinned to the commit that last changed it.
+          fetch-depth: 0
+
+      # node24, checked for v5.6.0 on 2026-12-13. Erlang and Elixir, from mise.toml: the site
+      # is built with Elixir, and Whittle from source needs both.
+      - uses: jdx/mise-action@v5
+
+      - name: Get Whittle
+        env:
+          WHITTLE_REF: ${{ inputs.whittle_ref }}
+        run: |
+          has_models() { "$1" models 2>&1 | grep -q "whittle models check"; }
+
+          if [ -z "$WHITTLE_REF" ]; then
+            curl -fsSL https://filipecabaco.github.io/whittle/install.sh | sh
+            echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+            if has_models "$HOME/.local/bin/whittle"; then
+              echo "Checking with Whittle $("$HOME/.local/bin/whittle" version)."
+              exit 0
+            fi
+            echo "::notice::Whittle $("$HOME/.local/bin/whittle" version) has no 'whittle models' yet, so it's built from filipecabaco/whittle's main."
+            WHITTLE_REF=main
+          fi
+
+          src="$RUNNER_TEMP/whittle"
+          git clone --quiet https://github.com/filipecabaco/whittle "$src"
+          git -C "$src" checkout --quiet "$WHITTLE_REF"
+          (
+            cd "$src"
+            mix local.hex --force
+            mix local.rebar --force
+            MIX_ENV=prod mix deps.get --only prod
+            MIX_ENV=prod mix compile
+          )
+          mkdir -p "$RUNNER_TEMP/bin"
+          printf '#!/bin/sh\ncd "%s" && MIX_ENV=prod exec mix run --no-start --no-compile -e "Whittle.CLI.main(System.argv())" -- "$@"\n' "$src" > "$RUNNER_TEMP/bin/whittle"
+          chmod 755 "$RUNNER_TEMP/bin/whittle"
+          if ! has_models "$RUNNER_TEMP/bin/whittle"; then
+            echo "::error::filipecabaco/whittle at $WHITTLE_REF has no 'whittle models' either. Push Whittle's change first."
+            exit 1
+          fi
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          echo "Checking with Whittle built from $WHITTLE_REF, $(git -C "$src" rev-parse --short HEAD)."
+
+      # Each as `whittle add` would check it, with no key in any of its text, and its
+      # tests.json run where that needs no model. Paths are absolute: Whittle from
+      # source runs from where it was built.
+      - name: Check every model
+        run: whittle models check "$GITHUB_WORKSPACE"
+
+      # Pinned to the commit that last changed each, read back from Git, and those
+      # listed from other repositories downloaded and checked too.
+      - name: Pin them in the index
+        run: whittle models pin "$GITHUB_WORKSPACE" --out "$GITHUB_WORKSPACE/_site/index.json" --online
+
+      - name: Build the website
+        run: elixir site/build.exs _site/index.json _site
+
+      # Composite, and its upload-artifact v7.0.0 is node24, checked for v5.0.0 on 2026-12-13.
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      # node24, checked for v5.0.1 on 2026-12-13.
+      - id: deploy
+        uses: actions/deploy-pages@v5

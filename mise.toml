@@ -1,0 +1,5 @@
+[tools]
+# The same Erlang and Elixir as Whittle, which CI builds from source while a release
+# doesn't have `whittle models` yet. The site is built with Elixir alone.
+erlang = "29.2"
+elixir = "1.20.5-otp-29"
