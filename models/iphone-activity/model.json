@@ -1,0 +1,120 @@
+{
+  "about": "what this iPhone counted today: steps, distance walked and floors climbed",
+  "access": "none",
+  "commands": [
+    {
+      "about": "steps today",
+      "name": "steps",
+      "read": [
+        "steps"
+      ]
+    },
+    {
+      "about": "distance walked today",
+      "name": "distance",
+      "read": [
+        "walked"
+      ]
+    },
+    {
+      "about": "floors climbed today",
+      "name": "floors",
+      "read": [
+        "floors"
+      ]
+    },
+    {
+      "about": "steps, distance and floors today, together",
+      "name": "today",
+      "read": [
+        "steps",
+        "walked",
+        "floors"
+      ]
+    }
+  ],
+  "devices": [
+    "iphone"
+  ],
+  "examples": [
+    [
+      "how many steps have I done today",
+      "steps"
+    ],
+    [
+      "step count",
+      "steps"
+    ],
+    [
+      "how far did I walk today",
+      "distance"
+    ],
+    [
+      "how many kilometres have I walked",
+      "distance"
+    ],
+    [
+      "how many floors did I climb",
+      "floors"
+    ],
+    [
+      "did I take the stairs much",
+      "floors"
+    ],
+    [
+      "have I moved much today",
+      "today"
+    ],
+    [
+      "how active was I today",
+      "today"
+    ],
+    [
+      "how much battery is left",
+      "none"
+    ],
+    [
+      "what do I still need to do",
+      "none"
+    ],
+    [
+      "walk me through setting up email",
+      "none"
+    ]
+  ],
+  "format": 2,
+  "kind": "cli",
+  "name": "iphone-activity",
+  "names": [
+    "steps",
+    "walk",
+    "distance",
+    "floors",
+    "stairs"
+  ],
+  "route": {
+    "about": "steps, distance walked and floors climbed today, as the phone counted them",
+    "examples": [
+      "have I moved much today",
+      "how far did I walk",
+      "how many stairs did I climb"
+    ],
+    "group": "look-up"
+  },
+  "words": [
+    "steps",
+    "step",
+    "walked",
+    "walk",
+    "walking",
+    "distance",
+    "far",
+    "km",
+    "floors",
+    "stairs",
+    "climbed",
+    "moved",
+    "active"
+  ],
+  "size": "medium"
+}

@@ -171,6 +171,16 @@ pre.code:has(.copy) { padding-right: 76px; }
 .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .card-top code { font-size: 1rem; font-weight: 650; }
 .kind { color: var(--ink-2); font: 0.75rem var(--mono); }
+.on { display: flex; gap: 6px; margin: 0; }
+.device { font: 0.7rem var(--mono); color: var(--ink-2); border: 1px solid var(--grain); padding: 1px 6px; }
+.add-here { color: var(--ink-2); font: 0.75rem var(--mono); }
+.devices { display: flex; flex-shrink: 0; }
+.devices button { font: inherit; font-size: 0.85rem; color: var(--ink-2); background: none; border: 1px solid var(--grain); padding: 6px 12px; cursor: pointer; }
+.devices button + button { border-left: 0; }
+.devices button[aria-pressed="true"] { color: var(--ink); background: var(--sunk); }
+.devices button:focus-visible { outline: 2px solid var(--chalk); outline-offset: 1px; }
+.note { color: var(--ink-2); font-size: 0.9rem; margin: 0 0 18px; }
+html:not(.js) .devices { display: none; }
 .card p { color: var(--ink-2); font-size: var(--t-small); }
 .card-foot { display: flex; flex-direction: column; gap: 10px; }
 .card-foot a { color: var(--ink-2); font: 0.75rem var(--mono); text-decoration: none; }

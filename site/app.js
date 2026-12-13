@@ -18,11 +18,14 @@ const gallery = document.getElementById("gallery");
 const q = document.getElementById("q");
 const none = document.getElementById("none");
 
+let device = "";
+
 function filter() {
   const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
   let shown = 0;
   for (const card of gallery.children) {
-    const hit = words.every((w) => card.dataset.words.includes(w));
+    const on = !device || card.dataset.devices.split(" ").includes(device);
+    const hit = on && words.every((w) => card.dataset.words.includes(w));
     card.hidden = !hit;
     if (hit) shown++;
   }
@@ -30,6 +33,15 @@ function filter() {
 }
 
 if (gallery && q) q.addEventListener("input", filter);
+
+// Which device's models are shown: all, a Mac's or an iPhone's.
+for (const b of document.querySelectorAll(".devices button")) {
+  b.addEventListener("click", () => {
+    device = b.dataset.device;
+    for (const other of document.querySelectorAll(".devices button")) other.setAttribute("aria-pressed", String(other === b));
+    filter();
+  });
+}
 
 document.addEventListener("click", (ev) => {
   const b = ev.target.closest(".copy");

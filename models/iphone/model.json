@@ -1,0 +1,219 @@
+{
+  "about": "this iPhone: its battery, storage, memory, network, temperature, screen, sound and uptime",
+  "access": "none",
+  "commands": [
+    {
+      "about": "charge left, whether it's charging, and Low Power Mode",
+      "name": "battery",
+      "read": [
+        "battery"
+      ]
+    },
+    {
+      "about": "free storage space",
+      "name": "storage",
+      "read": [
+        "disk"
+      ]
+    },
+    {
+      "about": "memory free for apps",
+      "name": "memory",
+      "read": [
+        "memory"
+      ]
+    },
+    {
+      "about": "Wi-Fi, mobile data or offline, and whether it's metered",
+      "name": "network",
+      "read": [
+        "network"
+      ]
+    },
+    {
+      "about": "how warm the phone is",
+      "name": "temperature",
+      "read": [
+        "thermal"
+      ]
+    },
+    {
+      "about": "screen brightness",
+      "name": "screen",
+      "read": [
+        "screen"
+      ]
+    },
+    {
+      "about": "volume, and whether headphones are in",
+      "name": "sound",
+      "read": [
+        "volume"
+      ]
+    },
+    {
+      "about": "time since the phone last restarted",
+      "name": "uptime",
+      "read": [
+        "uptime"
+      ]
+    },
+    {
+      "about": "whether Bluetooth is on",
+      "name": "bluetooth",
+      "read": [
+        "bluetooth"
+      ]
+    }
+  ],
+  "devices": [
+    "iphone"
+  ],
+  "examples": [
+    [
+      "how much battery is left",
+      "battery"
+    ],
+    [
+      "how much charge is left",
+      "battery"
+    ],
+    [
+      "am I about to run out of juice",
+      "battery"
+    ],
+    [
+      "is it charging",
+      "battery"
+    ],
+    [
+      "is low power mode on",
+      "battery"
+    ],
+    [
+      "how much space is free",
+      "storage"
+    ],
+    [
+      "can I fit more videos on here",
+      "storage"
+    ],
+    [
+      "is my phone almost full",
+      "storage"
+    ],
+    [
+      "how much memory is free",
+      "memory"
+    ],
+    [
+      "how much RAM does it have",
+      "memory"
+    ],
+    [
+      "am I on wifi",
+      "network"
+    ],
+    [
+      "am I online",
+      "network"
+    ],
+    [
+      "am I using mobile data",
+      "network"
+    ],
+    [
+      "is the phone too hot",
+      "temperature"
+    ],
+    [
+      "why is it so warm",
+      "temperature"
+    ],
+    [
+      "how bright is the screen",
+      "screen"
+    ],
+    [
+      "how loud is it",
+      "sound"
+    ],
+    [
+      "are my headphones in",
+      "sound"
+    ],
+    [
+      "when did it last restart",
+      "uptime"
+    ],
+    [
+      "how long has it been on",
+      "uptime"
+    ],
+    [
+      "is bluetooth on",
+      "bluetooth"
+    ],
+    [
+      "how many steps have I done",
+      "none"
+    ],
+    [
+      "when is my next meeting",
+      "none"
+    ],
+    [
+      "what's the weather tomorrow",
+      "none"
+    ],
+    [
+      "turn on wifi",
+      "none"
+    ]
+  ],
+  "format": 2,
+  "kind": "cli",
+  "name": "iphone",
+  "names": [
+    "iphone",
+    "phone",
+    "battery",
+    "storage",
+    "memory",
+    "wifi",
+    "network",
+    "bluetooth"
+  ],
+  "route": {
+    "about": "this phone itself: battery, storage, memory, Wi-Fi or mobile data, how warm it is, brightness, volume, uptime, Bluetooth",
+    "examples": [
+      "will my phone last until tonight",
+      "am I on mobile data",
+      "why is my phone so warm"
+    ],
+    "group": "look-up"
+  },
+  "words": [
+    "iphone",
+    "phone",
+    "battery",
+    "charge",
+    "charging",
+    "storage",
+    "space",
+    "memory",
+    "wifi",
+    "network",
+    "data",
+    "online",
+    "hot",
+    "warm",
+    "brightness",
+    "volume",
+    "loud",
+    "headphones",
+    "restart",
+    "bluetooth"
+  ],
+  "size": "medium"
+}

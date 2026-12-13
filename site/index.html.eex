@@ -51,16 +51,24 @@ whittle add NAME        <span class="dim"># shows what it runs, and asks</span><
         <div class="search">
           <label class="vh" for="q">Search shared models</label>
           <input id="q" type="search" placeholder="Search shared models" autocomplete="off">
+          <div class="devices" role="group" aria-label="Show the models for">
+            <button type="button" data-device="" aria-pressed="true">All</button>
+            <button type="button" data-device="mac" aria-pressed="false">Mac</button>
+            <button type="button" data-device="iphone" aria-pressed="false">iPhone</button>
+          </div>
         </div>
+        <p class="note">Each model says which devices it runs on. A Mac lists only Mac models, and the iPhone app only iPhone ones, so nothing is added where it can't run.</p>
         <div id="gallery" class="gallery">
           <%= for e <- @models do %>
-          <article class="card" data-words="<%= Site.h(String.downcase("#{e["name"]} #{e["about"]} #{e["kind"]}")) %>">
+          <% on = @devices[e["name"]] || ["mac"] %>
+          <article class="card" data-devices="<%= Site.h(Enum.join(on, " ")) %>" data-words="<%= Site.h(String.downcase("#{e["name"]} #{e["about"]} #{e["kind"]} #{Enum.map_join(on, " ", &Site.device/1)}")) %>">
             <div class="card-top"><code><%= Site.h(e["name"]) %></code><span class="kind"><%= Site.h(e["kind"]) %></span></div>
+            <p class="on"><%= for d <- on do %><span class="device"><%= Site.h(Site.device(d)) %></span><% end %></p>
             <p><%= Site.h(Site.sentence(e["about"])) %></p>
             <% has = Site.has(e) %><%= if has != "" do %><p class="has"><%= Site.h(has) %></p><% end %>
             <div class="card-foot">
               <a href="https://github.com/<%= Site.h(e["repo"]) %>/tree/<%= Site.h(e["commit"]) %>/<%= Site.h(Path.dirname(e["path"])) %>">by <%= Site.h(e["author"]) %> · <%= Site.h(String.slice(e["commit"], 0, 7)) %></a>
-              <button class="copy" type="button" data-copy="whittle add <%= Site.h(e["name"]) %>">whittle add <%= Site.h(e["name"]) %></button>
+              <%= if "mac" in on do %><button class="copy" type="button" data-copy="whittle add <%= Site.h(e["name"]) %>">whittle add <%= Site.h(e["name"]) %></button><% else %><span class="add-here">Add it in the iPhone app</span><% end %>
             </div>
           </article>
           <% end %>

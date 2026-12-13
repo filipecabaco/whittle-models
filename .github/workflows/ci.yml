@@ -51,8 +51,11 @@ jobs:
         run: |
           # One that checks models, and, once adapters/ pins any, one that checks adapters too:
           # an older Whittle would leave them out of the index without a word.
+          # And one that writes iphone.json and reads format 2, once a model is for an iPhone:
+          # an older Whittle would refuse those models as too new.
           has_models() {
             "$1" models 2>&1 | grep -q "whittle models check" || return 1
+            ! grep -rlq '"devices"' models/*/model.json || "$1" models 2>&1 | grep -q "iphone.json" || return 1
             [ ! -d adapters ] || "$1" models 2>&1 | grep -q "whittle models adapter"
           }
 

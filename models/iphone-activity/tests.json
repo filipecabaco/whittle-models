@@ -1,0 +1,51 @@
+[
+  [
+    "How many steps have I done today?",
+    "steps"
+  ],
+  [
+    "how many steps so far",
+    "steps"
+  ],
+  [
+    "How far did I walk today?",
+    "distance"
+  ],
+  [
+    "how far did I go on foot today",
+    "distance"
+  ],
+  [
+    "How many floors did I climb?",
+    "floors"
+  ],
+  [
+    "did I climb many stairs",
+    "floors"
+  ],
+  [
+    "Have I moved much today?",
+    "today"
+  ],
+  [
+    "was I active enough today",
+    "today"
+  ],
+  [
+    "How much battery is left?",
+    "none"
+  ],
+  [
+    "What's on my calendar this week?",
+    "none"
+  ],
+  [
+    "What's the weather like?",
+    "none"
+  ],
+  [
+    "Where am I?",
+    "none"
+  ]
+]
+

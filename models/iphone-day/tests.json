@@ -1,0 +1,51 @@
+[
+  [
+    "What's on my calendar this week?",
+    "calendar"
+  ],
+  [
+    "When is my next meeting?",
+    "calendar"
+  ],
+  [
+    "Am I busy this week?",
+    "calendar"
+  ],
+  [
+    "is my week packed",
+    "calendar"
+  ],
+  [
+    "What do I still need to do?",
+    "reminders"
+  ],
+  [
+    "Is anything due today?",
+    "reminders"
+  ],
+  [
+    "How many reminders are open?",
+    "reminders"
+  ],
+  [
+    "what's left on my list",
+    "reminders"
+  ],
+  [
+    "How much battery is left?",
+    "none"
+  ],
+  [
+    "How many steps have I done today?",
+    "none"
+  ],
+  [
+    "Send a message to Ana",
+    "none"
+  ],
+  [
+    "What's the weather like?",
+    "none"
+  ]
+]
+

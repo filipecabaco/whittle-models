@@ -1,0 +1,108 @@
+{
+  "about": "this iPhone's calendar and reminders: how many events are coming up, the next one, and what's left to do",
+  "access": "none",
+  "commands": [
+    {
+      "about": "how many events are coming up this week, and when the next one is",
+      "name": "calendar",
+      "read": [
+        "calendar"
+      ]
+    },
+    {
+      "about": "how many reminders are open, and how many are due within a day",
+      "name": "reminders",
+      "read": [
+        "reminders"
+      ]
+    }
+  ],
+  "devices": [
+    "iphone"
+  ],
+  "examples": [
+    [
+      "what's on my calendar this week",
+      "calendar"
+    ],
+    [
+      "when is my next meeting",
+      "calendar"
+    ],
+    [
+      "am I busy this week",
+      "calendar"
+    ],
+    [
+      "do I have anything coming up",
+      "calendar"
+    ],
+    [
+      "what do I still need to do",
+      "reminders"
+    ],
+    [
+      "is anything due today",
+      "reminders"
+    ],
+    [
+      "how many reminders are open",
+      "reminders"
+    ],
+    [
+      "what's on my to-do list",
+      "reminders"
+    ],
+    [
+      "how much battery is left",
+      "none"
+    ],
+    [
+      "how many steps have I done",
+      "none"
+    ],
+    [
+      "remind me to call Ana at 5",
+      "none"
+    ],
+    [
+      "add a meeting tomorrow at 10",
+      "none"
+    ]
+  ],
+  "format": 2,
+  "kind": "cli",
+  "name": "iphone-day",
+  "names": [
+    "calendar",
+    "meetings",
+    "events",
+    "reminders",
+    "todo"
+  ],
+  "route": {
+    "about": "how busy the calendar is and how many reminders are open, counted, never read out",
+    "examples": [
+      "am I busy this week",
+      "when is my next meeting",
+      "what do I still need to do"
+    ],
+    "group": "look-up"
+  },
+  "words": [
+    "calendar",
+    "meeting",
+    "meetings",
+    "event",
+    "events",
+    "busy",
+    "schedule",
+    "reminders",
+    "reminder",
+    "todo",
+    "to-do",
+    "tasks",
+    "due"
+  ],
+  "size": "medium"
+}

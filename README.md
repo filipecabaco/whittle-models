@@ -40,6 +40,16 @@ A model and the index each have a format, a number, which is 1 for now.
 
 A Whittle refuses a model or an index in a newer format than it reads, says so, and says how to update. Whittle 0.1.4x and before don't know about formats: they read the list from Whittle's own repository, `docs/index.json`, which is kept as it was when the models moved here, so they still add the models they knew.
 
+## Devices
+
+A model says which devices it runs on, in its `model.json`, as `"devices"`: `["mac"]`, `["iphone"]` or `["mac", "iphone"]`. One that doesn't say is for a Mac, as every model was before Whittle ran on a phone.
+
+- **Each device has its own list.** CI writes `index.json` with the Mac's models, as it always did, and `iphone.json` beside it with the iPhone's: https://filipecabaco.github.io/whittle-models/iphone.json. A Mac never sees a model that's only for an iPhone, whatever version of Whittle it has.
+- **A model for an iPhone only says `"format": 2`.** A Whittle from before devices refuses it as too new, so it can't be added to a Mac by its address either. A newer Whittle refuses a model for another device, and says which it's for.
+- **What a phone can read is Whittle's.** An iPhone runs no programs, so a model for one reads what Whittle reads there (battery, storage, memory, network, temperature, screen, sound, uptime, Bluetooth, steps, distance, floors, calendar and reminders), as counts, never what's in anything. The app it runs in reads the phone, and only what the person has allowed.
+
+The models for an iPhone are `iphone`, `iphone-activity` and `iphone-day`. Their tests are what people asked a phone, and the same asked another way. CI scores them by their examples alone; `whittle test NAME` scores them with a small model picking.
+
 ## Proposing a model
 
 1. Write it, and check it with Whittle: `whittle verify models/NAME/`, then `whittle models check .` for all of them, as CI does. `whittle add models/NAME/` and `whittle test NAME` score it with the small models on your Mac.
