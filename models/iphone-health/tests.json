@@ -1,0 +1,55 @@
+[
+  [
+    "How long did I sleep last night?",
+    "sleep"
+  ],
+  [
+    "did I get enough rest",
+    "sleep"
+  ],
+  [
+    "What's my resting heart rate?",
+    "heart"
+  ],
+  [
+    "how fast does my heart beat when I'm calm",
+    "heart"
+  ],
+  [
+    "How many calories have I burned today?",
+    "energy"
+  ],
+  [
+    "how much energy have I used up",
+    "energy"
+  ],
+  [
+    "How many minutes did I exercise today?",
+    "exercise"
+  ],
+  [
+    "have I hit my exercise minutes",
+    "exercise"
+  ],
+  [
+    "How many workouts did I do this week?",
+    "workouts"
+  ],
+  [
+    "have I been to the gym lately",
+    "workouts"
+  ],
+  [
+    "How many steps have I done today?",
+    "none"
+  ],
+  [
+    "Start a run",
+    "none"
+  ],
+  [
+    "What's the weather like?",
+    "none"
+  ]
+]
+

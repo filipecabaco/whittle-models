@@ -1,0 +1,78 @@
+{
+  "name": "web-summary",
+  "kind": "chain",
+  "devices": [
+    "mac",
+    "iphone"
+  ],
+  "about": "What a web page says, in a few plain sentences, from its address",
+  "examples": [
+    [
+      "summarise https://example.com",
+      "what the page at that address says, in a few sentences"
+    ],
+    [
+      "what does elixir-lang.org/blog say",
+      "what the page at that address says, in a few sentences"
+    ],
+    [
+      "tl;dr of https://en.wikipedia.org/wiki/Lisbon",
+      "what the page at that address says, in a few sentences"
+    ]
+  ],
+  "route": {
+    "about": "a short summary of what a web page says, given its address",
+    "examples": [
+      "summarise https://example.com",
+      "what's on example.com",
+      "tl;dr of https://en.wikipedia.org/wiki/Lisbon",
+      "what does this page say https://hexdocs.pm/req"
+    ],
+    "group": "online",
+    "plainly": [
+      [
+        [
+          "summarise",
+          "summarize",
+          "summary",
+          "sum up",
+          "tldr",
+          "gist",
+          "what does",
+          "what is on",
+          "read"
+        ],
+        [
+          "{address}"
+        ]
+      ],
+      [
+        [
+          "summarise",
+          "summarize",
+          "summary of",
+          "sum up",
+          "tldr",
+          "gist of"
+        ],
+        [
+          "page",
+          "site",
+          "article",
+          "post",
+          "link"
+        ]
+      ]
+    ]
+  },
+  "steps": [
+    {
+      "model": "curl",
+      "request": "get {request}"
+    },
+    {
+      "model": "plain",
+      "request": "in plain words: sum up the page above in three or four sentences, using only what it says"
+    }
+  ]
+}

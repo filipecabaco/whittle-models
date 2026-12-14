@@ -1,0 +1,76 @@
+{
+  "about": "this iPhone's contacts: how many birthdays are in the next 7 days, counted, never named",
+  "access": "none",
+  "commands": [
+    {
+      "about": "how many birthdays are in the next 7 days",
+      "name": "birthdays",
+      "read": [
+        "birthdays"
+      ]
+    }
+  ],
+  "devices": [
+    "iphone"
+  ],
+  "examples": [
+    [
+      "any birthdays this week",
+      "birthdays"
+    ],
+    [
+      "is it anyone's birthday soon",
+      "birthdays"
+    ],
+    [
+      "how many birthdays are coming up",
+      "birthdays"
+    ],
+    [
+      "whose birthday is today",
+      "birthdays"
+    ],
+    [
+      "call Ana",
+      "none"
+    ],
+    [
+      "what's Ana's number",
+      "none"
+    ],
+    [
+      "when is my next meeting",
+      "none"
+    ],
+    [
+      "should I get someone a gift this week",
+      "birthdays"
+    ],
+    [
+      "is anyone celebrating soon",
+      "birthdays"
+    ]
+  ],
+  "format": 2,
+  "kind": "cli",
+  "name": "iphone-people",
+  "names": [
+    "birthday",
+    "birthdays",
+    "contacts"
+  ],
+  "pick": "examples",
+  "route": {
+    "about": "how many birthdays are coming up this week, from Contacts",
+    "examples": [
+      "any birthdays this week",
+      "is it anyone's birthday soon"
+    ],
+    "group": "look-up"
+  },
+  "size": "medium",
+  "words": [
+    "birthdays",
+    "contacts"
+  ]
+}

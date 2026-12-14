@@ -1,0 +1,151 @@
+{
+  "about": "what Health on this iPhone counted: sleep, resting heart rate, active energy, exercise and workouts",
+  "access": "none",
+  "commands": [
+    {
+      "about": "how long you slept last night",
+      "name": "sleep",
+      "read": [
+        "sleep"
+      ]
+    },
+    {
+      "about": "resting heart rate",
+      "name": "heart",
+      "read": [
+        "heart"
+      ]
+    },
+    {
+      "about": "active energy burned today",
+      "name": "energy",
+      "read": [
+        "energy"
+      ]
+    },
+    {
+      "about": "exercise minutes today",
+      "name": "exercise",
+      "read": [
+        "exercise"
+      ]
+    },
+    {
+      "about": "workouts in the last 7 days",
+      "name": "workouts",
+      "read": [
+        "workouts"
+      ]
+    },
+    {
+      "about": "energy and exercise today, together",
+      "name": "today",
+      "read": [
+        "energy",
+        "exercise"
+      ]
+    }
+  ],
+  "devices": [
+    "iphone"
+  ],
+  "examples": [
+    [
+      "how long did I sleep",
+      "sleep"
+    ],
+    [
+      "how much sleep did I get last night",
+      "sleep"
+    ],
+    [
+      "what's my resting heart rate",
+      "heart"
+    ],
+    [
+      "what's my pulse at rest",
+      "heart"
+    ],
+    [
+      "how many calories have I burned today",
+      "energy"
+    ],
+    [
+      "active energy today",
+      "energy"
+    ],
+    [
+      "how many exercise minutes today",
+      "exercise"
+    ],
+    [
+      "how long have I exercised",
+      "exercise"
+    ],
+    [
+      "how many workouts this week",
+      "workouts"
+    ],
+    [
+      "did I train this week",
+      "workouts"
+    ],
+    [
+      "how active was I today",
+      "today"
+    ],
+    [
+      "how many steps have I done",
+      "none"
+    ],
+    [
+      "log a workout",
+      "none"
+    ],
+    [
+      "what's the weather like",
+      "none"
+    ],
+    [
+      "have I worked out recently",
+      "workouts"
+    ],
+    [
+      "how many times did I train in the last week",
+      "workouts"
+    ]
+  ],
+  "format": 2,
+  "kind": "cli",
+  "name": "iphone-health",
+  "names": [
+    "health",
+    "sleep",
+    "heart",
+    "calories",
+    "workouts"
+  ],
+  "route": {
+    "about": "sleep last night, resting heart rate, calories burned, exercise minutes and workouts this week, from Health",
+    "examples": [
+      "how did I sleep",
+      "what's my resting heart rate",
+      "how many calories have I burned"
+    ],
+    "group": "look-up"
+  },
+  "size": "medium",
+  "words": [
+    "sleep",
+    "slept",
+    "heart",
+    "pulse",
+    "calories",
+    "energy",
+    "exercise",
+    "workout",
+    "workouts",
+    "health"
+  ]
+}
+

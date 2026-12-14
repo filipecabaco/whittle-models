@@ -278,5 +278,9 @@
     "certificate",
     "redirect",
     "endpoint"
+  ],
+  "devices": [
+    "mac",
+    "iphone"
   ]
 }

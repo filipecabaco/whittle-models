@@ -1,0 +1,39 @@
+[
+  [
+    "Am I walking or driving?",
+    "now"
+  ],
+  [
+    "does the phone know I'm on a bike",
+    "now"
+  ],
+  [
+    "Is the phone moving right now?",
+    "now"
+  ],
+  [
+    "What's the air pressure?",
+    "pressure"
+  ],
+  [
+    "what does the barometer read",
+    "pressure"
+  ],
+  [
+    "How many steps have I done today?",
+    "none"
+  ],
+  [
+    "How far did I walk today?",
+    "none"
+  ],
+  [
+    "What's the weather like?",
+    "none"
+  ],
+  [
+    "Start tracking my run",
+    "none"
+  ]
+]
+

@@ -64,6 +64,13 @@
       "read": [
         "bluetooth"
       ]
+    },
+    {
+      "about": "the time zone and language the phone is set to",
+      "name": "locale",
+      "read": [
+        "locale"
+      ]
     }
   ],
   "devices": [
@@ -169,6 +176,42 @@
     [
       "turn on wifi",
       "none"
+    ],
+    [
+      "is data saver on",
+      "network"
+    ],
+    [
+      "will this download cost me data",
+      "network"
+    ],
+    [
+      "is it on 5G or LTE",
+      "network"
+    ],
+    [
+      "do I need to charge it",
+      "battery"
+    ],
+    [
+      "are my earbuds connected",
+      "sound"
+    ],
+    [
+      "will bluetooth headphones work",
+      "bluetooth"
+    ],
+    [
+      "it feels really hot in my hand",
+      "temperature"
+    ],
+    [
+      "which time zone is the phone on",
+      "locale"
+    ],
+    [
+      "what language is my phone in",
+      "locale"
     ]
   ],
   "format": 2,
@@ -185,11 +228,16 @@
     "bluetooth"
   ],
   "route": {
-    "about": "this phone itself: battery, storage, memory, Wi-Fi or mobile data, how warm it is, brightness, volume, uptime, Bluetooth",
+    "about": "This phone itself: battery and Low Power Mode, storage, memory, Wi-Fi, mobile data and Low Data Mode, how warm it is, brightness, volume and headphones, uptime, Bluetooth, time zone and language",
     "examples": [
       "will my phone last until tonight",
       "am I on mobile data",
-      "why is my phone so warm"
+      "why is my phone so warm",
+      "is battery saver on",
+      "does it need charging soon",
+      "am I on a capped connection",
+      "will my earbuds work with it",
+      "is there room for a big download"
     ],
     "group": "look-up"
   },
@@ -213,7 +261,13 @@
     "loud",
     "headphones",
     "restart",
-    "bluetooth"
+    "bluetooth",
+    "wi-fi",
+    "5g",
+    "lte",
+    "airpods",
+    "earbuds",
+    "timezone"
   ],
   "size": "medium"
 }

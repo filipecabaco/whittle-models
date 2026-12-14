@@ -1,0 +1,110 @@
+{
+  "about": "this iPhone's photos: how many, how many taken today, screenshots, videos and favourites, counted only",
+  "access": "none",
+  "commands": [
+    {
+      "about": "how many photos and videos, and favourites",
+      "name": "library",
+      "read": [
+        "photos"
+      ]
+    },
+    {
+      "about": "photos taken today",
+      "name": "today",
+      "read": [
+        "taken"
+      ]
+    },
+    {
+      "about": "how many screenshots",
+      "name": "screenshots",
+      "read": [
+        "screenshots"
+      ]
+    }
+  ],
+  "devices": [
+    "iphone"
+  ],
+  "examples": [
+    [
+      "how many photos do I have",
+      "library"
+    ],
+    [
+      "how big is my photo library",
+      "library"
+    ],
+    [
+      "how many videos do I have",
+      "library"
+    ],
+    [
+      "how many favourites",
+      "library"
+    ],
+    [
+      "did I take any pictures today",
+      "today"
+    ],
+    [
+      "how many photos did I take today",
+      "today"
+    ],
+    [
+      "how many screenshots are there",
+      "screenshots"
+    ],
+    [
+      "am I hoarding screenshots",
+      "screenshots"
+    ],
+    [
+      "delete my screenshots",
+      "none"
+    ],
+    [
+      "how much battery is left",
+      "none"
+    ],
+    [
+      "take a photo",
+      "none"
+    ]
+  ],
+  "format": 2,
+  "kind": "cli",
+  "name": "iphone-photos",
+  "names": [
+    "photos",
+    "pictures",
+    "screenshots",
+    "videos"
+  ],
+  "route": {
+    "about": "how many photos, videos, favourites and screenshots, and how many were taken today",
+    "examples": [
+      "how many photos do I have",
+      "did I take any pictures today",
+      "how many screenshots are there"
+    ],
+    "group": "look-up"
+  },
+  "size": "medium",
+  "words": [
+    "photos",
+    "photo",
+    "pictures",
+    "picture",
+    "videos",
+    "screenshots",
+    "favourites",
+    "favorites",
+    "camera",
+    "roll",
+    "library",
+    "snapped"
+  ]
+}
+

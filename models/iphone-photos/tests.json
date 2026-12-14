@@ -1,0 +1,43 @@
+[
+  [
+    "How many photos do I have?",
+    "library"
+  ],
+  [
+    "how full is my camera roll",
+    "library"
+  ],
+  [
+    "How many videos are on here?",
+    "library"
+  ],
+  [
+    "Did I take any pictures today?",
+    "today"
+  ],
+  [
+    "did I snap anything today",
+    "today"
+  ],
+  [
+    "How many screenshots do I have?",
+    "screenshots"
+  ],
+  [
+    "how many screen grabs have piled up",
+    "screenshots"
+  ],
+  [
+    "Delete my screenshots",
+    "none"
+  ],
+  [
+    "How much storage is free?",
+    "none"
+  ],
+  [
+    "Send this photo to Ana",
+    "none"
+  ]
+]
+

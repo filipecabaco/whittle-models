@@ -1,0 +1,79 @@
+{
+  "about": "whether a Focus is on on this iPhone",
+  "access": "none",
+  "commands": [
+    {
+      "about": "whether a Focus is on",
+      "name": "focus",
+      "read": [
+        "focus"
+      ]
+    }
+  ],
+  "devices": [
+    "iphone"
+  ],
+  "examples": [
+    [
+      "is focus on",
+      "focus"
+    ],
+    [
+      "am I on do not disturb",
+      "focus"
+    ],
+    [
+      "is dnd on",
+      "focus"
+    ],
+    [
+      "why am I not getting notifications",
+      "focus"
+    ],
+    [
+      "turn on do not disturb",
+      "none"
+    ],
+    [
+      "how loud is it",
+      "none"
+    ],
+    [
+      "is the phone muted",
+      "none"
+    ],
+    [
+      "why are my notifications silenced",
+      "focus"
+    ],
+    [
+      "is my phone in a focus mode",
+      "focus"
+    ]
+  ],
+  "format": 2,
+  "kind": "cli",
+  "name": "iphone-focus",
+  "names": [
+    "focus",
+    "dnd"
+  ],
+  "pick": "examples",
+  "route": {
+    "about": "whether a Focus, such as Do Not Disturb, is on",
+    "examples": [
+      "is focus on",
+      "am I on do not disturb"
+    ],
+    "group": "look-up"
+  },
+  "size": "medium",
+  "words": [
+    "focus",
+    "disturb",
+    "dnd",
+    "silenced",
+    "quiet"
+  ]
+}
+

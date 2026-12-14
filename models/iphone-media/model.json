@@ -1,0 +1,92 @@
+{
+  "about": "what's playing on this iPhone, and how many songs are in its music library",
+  "access": "none",
+  "commands": [
+    {
+      "about": "the song playing now",
+      "name": "playing",
+      "read": [
+        "playing"
+      ]
+    },
+    {
+      "about": "how many songs are in the library",
+      "name": "library",
+      "read": [
+        "library"
+      ]
+    }
+  ],
+  "devices": [
+    "iphone"
+  ],
+  "examples": [
+    [
+      "what's playing",
+      "playing"
+    ],
+    [
+      "what song is this",
+      "playing"
+    ],
+    [
+      "who's this artist",
+      "playing"
+    ],
+    [
+      "is anything playing",
+      "playing"
+    ],
+    [
+      "how many songs do I have",
+      "library"
+    ],
+    [
+      "how big is my music library",
+      "library"
+    ],
+    [
+      "play some music",
+      "none"
+    ],
+    [
+      "skip this song",
+      "none"
+    ],
+    [
+      "how loud is it",
+      "none"
+    ]
+  ],
+  "format": 2,
+  "kind": "cli",
+  "name": "iphone-media",
+  "names": [
+    "music",
+    "song",
+    "songs",
+    "playing"
+  ],
+  "route": {
+    "about": "the song playing now, and the music library's size",
+    "examples": [
+      "what's playing",
+      "what song is this",
+      "how many songs do I have"
+    ],
+    "group": "look-up"
+  },
+  "size": "medium",
+  "words": [
+    "playing",
+    "song",
+    "track",
+    "listening",
+    "music",
+    "library",
+    "songs",
+    "tune",
+    "artist"
+  ]
+}
+

@@ -1,0 +1,55 @@
+[
+  [
+    "Are any lights on?",
+    "lights"
+  ],
+  [
+    "did I forget to switch off a lamp",
+    "lights"
+  ],
+  [
+    "How warm is it at home?",
+    "temperature"
+  ],
+  [
+    "is the living room cold",
+    "temperature"
+  ],
+  [
+    "Is the front door locked?",
+    "locks"
+  ],
+  [
+    "did I leave the house unlocked",
+    "locks"
+  ],
+  [
+    "Is any accessory not responding?",
+    "accessories"
+  ],
+  [
+    "how many home gadgets are set up",
+    "accessories"
+  ],
+  [
+    "Is everything at home OK?",
+    "overview"
+  ],
+  [
+    "Turn off the lights",
+    "none"
+  ],
+  [
+    "Lock the front door",
+    "none"
+  ],
+  [
+    "Is the phone too hot?",
+    "none"
+  ],
+  [
+    "What's the weather like?",
+    "none"
+  ]
+]
+

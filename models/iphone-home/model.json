@@ -1,0 +1,151 @@
+{
+  "about": "the Home on this iPhone: how many lights are on, the temperatures, the locks and accessories that can't be reached. It never changes anything",
+  "access": "none",
+  "commands": [
+    {
+      "about": "how many lights are on",
+      "name": "lights",
+      "read": [
+        "lights"
+      ]
+    },
+    {
+      "about": "the temperatures at home",
+      "name": "temperature",
+      "read": [
+        "indoors"
+      ]
+    },
+    {
+      "about": "whether the doors are locked",
+      "name": "locks",
+      "read": [
+        "locks"
+      ]
+    },
+    {
+      "about": "how many accessories, and how many can't be reached",
+      "name": "accessories",
+      "read": [
+        "accessories"
+      ]
+    },
+    {
+      "about": "lights, temperatures and locks, together",
+      "name": "overview",
+      "read": [
+        "lights",
+        "indoors",
+        "locks"
+      ]
+    }
+  ],
+  "devices": [
+    "iphone"
+  ],
+  "examples": [
+    [
+      "are any lights on",
+      "lights"
+    ],
+    [
+      "did I leave the lights on",
+      "lights"
+    ],
+    [
+      "how many lamps are on",
+      "lights"
+    ],
+    [
+      "how warm is it at home",
+      "temperature"
+    ],
+    [
+      "what does the thermostat say",
+      "temperature"
+    ],
+    [
+      "what's the temperature inside",
+      "temperature"
+    ],
+    [
+      "is the front door locked",
+      "locks"
+    ],
+    [
+      "did I lock up",
+      "locks"
+    ],
+    [
+      "are the doors locked",
+      "locks"
+    ],
+    [
+      "is anything at home offline",
+      "accessories"
+    ],
+    [
+      "how many smart devices do I have",
+      "accessories"
+    ],
+    [
+      "how's the house",
+      "overview"
+    ],
+    [
+      "turn off the lights",
+      "none"
+    ],
+    [
+      "lock the door",
+      "none"
+    ],
+    [
+      "set the heating to 21",
+      "none"
+    ],
+    [
+      "is the phone too hot",
+      "none"
+    ]
+  ],
+  "format": 2,
+  "kind": "cli",
+  "name": "iphone-home",
+  "names": [
+    "home",
+    "house",
+    "lights",
+    "locks",
+    "doors",
+    "thermostat"
+  ],
+  "route": {
+    "about": "home accessories, as Home shows them: lights on, temperatures, whether doors are locked, what's not reachable",
+    "examples": [
+      "are any lights on",
+      "is the front door locked",
+      "how warm is it at home"
+    ],
+    "group": "look-up"
+  },
+  "size": "medium",
+  "words": [
+    "home",
+    "house",
+    "lights",
+    "light",
+    "lamps",
+    "lock",
+    "locks",
+    "locked",
+    "door",
+    "doors",
+    "thermostat",
+    "temperature",
+    "indoors",
+    "accessories",
+    "unreachable"
+  ]
+}
+

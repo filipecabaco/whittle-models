@@ -48,6 +48,12 @@
   ],
   "name": "leak-guard",
   "own": "clean",
-  "route": { "group": "data" },
-  "use": "whittle clean < notes.txt"
+  "route": {
+    "group": "data"
+  },
+  "use": "whittle clean < notes.txt",
+  "devices": [
+    "mac",
+    "iphone"
+  ]
 }

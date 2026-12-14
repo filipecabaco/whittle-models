@@ -255,5 +255,9 @@
   "words": [
     "timezone",
     "timezones"
+  ],
+  "devices": [
+    "mac",
+    "iphone"
   ]
 }

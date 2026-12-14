@@ -47,6 +47,13 @@
     ],
     "group": "data"
   },
-  "score": [14,16],
-  "size": "medium"
+  "score": [
+    14,
+    16
+  ],
+  "size": "medium",
+  "devices": [
+    "mac",
+    "iphone"
+  ]
 }

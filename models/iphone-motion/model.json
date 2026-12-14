@@ -1,0 +1,106 @@
+{
+  "about": "what this iPhone's motion sensors say now: still, walking, running, cycling or driving, and the air pressure",
+  "access": "none",
+  "commands": [
+    {
+      "about": "what you're doing now: still, walking, running, cycling or driving",
+      "name": "now",
+      "read": [
+        "activity"
+      ]
+    },
+    {
+      "about": "the air pressure",
+      "name": "pressure",
+      "read": [
+        "pressure"
+      ]
+    }
+  ],
+  "devices": [
+    "iphone"
+  ],
+  "examples": [
+    [
+      "what am I doing right now",
+      "now"
+    ],
+    [
+      "am I walking or driving",
+      "now"
+    ],
+    [
+      "is the phone moving",
+      "now"
+    ],
+    [
+      "does it think I'm cycling",
+      "now"
+    ],
+    [
+      "what's the air pressure",
+      "pressure"
+    ],
+    [
+      "what does the barometer say",
+      "pressure"
+    ],
+    [
+      "is the pressure dropping",
+      "pressure"
+    ],
+    [
+      "how many steps have I done",
+      "none"
+    ],
+    [
+      "how far did I walk",
+      "none"
+    ],
+    [
+      "what's the weather like",
+      "none"
+    ],
+    [
+      "am I on my bike",
+      "now"
+    ],
+    [
+      "am I in a car",
+      "now"
+    ]
+  ],
+  "format": 2,
+  "kind": "cli",
+  "name": "iphone-motion",
+  "names": [
+    "motion",
+    "activity",
+    "pressure",
+    "barometer"
+  ],
+  "pick": "examples",
+  "route": {
+    "about": "what you're doing right now, as the phone senses it, and the air pressure from its barometer",
+    "examples": [
+      "am I walking or driving",
+      "what's the air pressure",
+      "is the phone moving"
+    ],
+    "group": "look-up"
+  },
+  "size": "medium",
+  "words": [
+    "doing",
+    "driving",
+    "walking",
+    "running",
+    "cycling",
+    "moving",
+    "still",
+    "pressure",
+    "barometer",
+    "air"
+  ]
+}
+

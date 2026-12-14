@@ -32,5 +32,9 @@
       "sum up my holiday in emoji"
     ],
     "group": "words"
-  }
+  },
+  "devices": [
+    "mac",
+    "iphone"
+  ]
 }

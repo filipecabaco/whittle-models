@@ -31,5 +31,9 @@
       "what could I call my weather thing"
     ],
     "group": "words"
-  }
+  },
+  "devices": [
+    "mac",
+    "iphone"
+  ]
 }

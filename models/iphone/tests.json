@@ -1,47 +1,7 @@
 [
   [
-    "How much battery is left?",
-    "battery"
-  ],
-  [
-    "Is it charging?",
-    "battery"
-  ],
-  [
-    "Will my phone last until tonight?",
-    "battery"
-  ],
-  [
-    "Is Low Power Mode on?",
-    "battery"
-  ],
-  [
-    "Should I plug it in?",
-    "battery"
-  ],
-  [
-    "How much space is free?",
-    "storage"
-  ],
-  [
-    "Can I fit more videos on here?",
-    "storage"
-  ],
-  [
-    "Is my phone almost full?",
-    "storage"
-  ],
-  [
-    "how much room is left for apps",
-    "storage"
-  ],
-  [
-    "How much memory does this phone have?",
-    "memory"
-  ],
-  [
-    "How much RAM is free for apps?",
-    "memory"
+    "Am I on 5G?",
+    "network"
   ],
   [
     "Am I on Wi-Fi?",
@@ -56,72 +16,131 @@
     "network"
   ],
   [
-    "Is this connection metered?",
-    "network"
+    "Are headphones connected?",
+    "sound"
   ],
   [
-    "is this connection going to cost me",
-    "network"
+    "Can I fit more videos on here?",
+    "storage"
   ],
   [
-    "Is the phone too hot?",
-    "temperature"
-  ],
-  [
-    "Why is the back of my phone so toasty?",
-    "temperature"
+    "Can my AirPods connect?",
+    "bluetooth"
   ],
   [
     "How bright is the screen?",
     "screen"
   ],
   [
-    "How loud is it set?",
-    "sound"
-  ],
-  [
-    "Are headphones connected?",
-    "sound"
-  ],
-  [
-    "When did this phone last restart?",
-    "uptime"
-  ],
-  [
     "How long has it been on?",
     "uptime"
   ],
   [
-    "Is Bluetooth on?",
-    "bluetooth"
-  ],
-  [
-    "are my earbuds able to connect",
-    "bluetooth"
+    "How loud is it set?",
+    "sound"
   ],
   [
     "How many steps have I done today?",
     "none"
   ],
   [
-    "When is my next meeting?",
-    "none"
+    "How much RAM is free for apps?",
+    "memory"
   ],
   [
-    "What's the weather like?",
-    "none"
+    "How much battery is left?",
+    "battery"
+  ],
+  [
+    "How much memory does this phone have?",
+    "memory"
+  ],
+  [
+    "How much space is free?",
+    "storage"
+  ],
+  [
+    "Is Bluetooth on?",
+    "bluetooth"
+  ],
+  [
+    "Is Low Data Mode on?",
+    "network"
+  ],
+  [
+    "Is Low Power Mode on?",
+    "battery"
+  ],
+  [
+    "Is it charging?",
+    "battery"
+  ],
+  [
+    "Is my phone almost full?",
+    "storage"
+  ],
+  [
+    "Is the phone too hot?",
+    "temperature"
+  ],
+  [
+    "Is this connection metered?",
+    "network"
   ],
   [
     "Send a message to Ana",
     "none"
   ],
   [
+    "Should I plug it in?",
+    "battery"
+  ],
+  [
     "Turn on Wi-Fi",
+    "none"
+  ],
+  [
+    "What language is the phone set to?",
+    "locale"
+  ],
+  [
+    "What time zone am I in?",
+    "locale"
+  ],
+  [
+    "What's the weather like?",
+    "none"
+  ],
+  [
+    "When did this phone last restart?",
+    "uptime"
+  ],
+  [
+    "When is my next meeting?",
     "none"
   ],
   [
     "Where am I?",
     "none"
+  ],
+  [
+    "Why is the back of my phone so toasty?",
+    "temperature"
+  ],
+  [
+    "Will my phone last until tonight?",
+    "battery"
+  ],
+  [
+    "are my earbuds able to connect",
+    "bluetooth"
+  ],
+  [
+    "how much room is left for apps",
+    "storage"
+  ],
+  [
+    "is this connection going to cost me",
+    "network"
   ]
 ]
-
