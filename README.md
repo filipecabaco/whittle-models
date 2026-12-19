@@ -25,6 +25,7 @@ The checks, and the rules for labs, live in Whittle (`whittle models check`, `wh
     listed.json    models kept in other repositories, listed by `whittle publish`
     adapters/      the pins of adapters shared with models: NAME.json for a model's reader,
                    orchestrator.json for the orchestrator (the weights are release assets)
+    large/         recipes for large models: NAME.json, installed with `whittle large add NAME`
     site/          the page, built by CI with `elixir site/build.exs`
 
 Each model is a folder in `models/`, named as the model is. That's the layout `whittle add someone/their-models` reads from any GitHub repository, and that `whittle publish` writes, so this repository is added from the same way as anyone's. It keeps the repository's own files (this README, `listed.json`, `site/`, CI) apart from the models, and it's where the models were in Whittle's own repository, so their history came with them.
@@ -89,6 +90,14 @@ To publish one, on the Mac it was taught on:
     cp /tmp/adapters/timezone.json adapters/timezone.json    # then commit, and push
 
 `whittle models adapter` prints the exact commands. Upload the release before pushing the pin: CI downloads every adapter pinned.
+
+## Large models
+
+A recipe in `large/` says how to install a large model with one command, `whittle large add NAME`: which files to download from Hugging Face, pinned to a commit with each file's size and SHA-256, how much memory it needs, and how to run it (context, drafter, sampling). It's data only. Whittle maps each field to llama.cpp's flags itself, and the llama.cpp it runs is pinned in Whittle, never here, so a recipe can't make Whittle run anything else. Whittle checks the Mac, says what it will download and asks first, then checks every file.
+
+`whittle models check` checks each recipe, and `whittle models pin` puts them in the Mac's `index.json` as `"large"`. A Whittle that doesn't know recipes reads the list as it always did.
+
+Before proposing one, install it and evaluate it on your Mac with `whittle eval NAME`, and say in the pull request what it measured.
 
 ## CI
 
