@@ -625,5 +625,23 @@
     "dependabot",
     "repos",
     "repositories"
-  ]
+  ],
+  "route": {
+    "plainly": [
+      [
+        [
+          "how many"
+        ],
+        [
+          "open prs",
+          "open pull requests"
+        ],
+        [
+          "do i",
+          "have i",
+          "i am"
+        ]
+      ]
+    ]
+  }
 }
