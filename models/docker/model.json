@@ -299,6 +299,17 @@
           "list",
           "show"
         ]
+      ],
+      [
+        [
+          "docker"
+        ],
+        [
+          "how much space",
+          "how much disk",
+          "disk space",
+          "disk usage"
+        ]
       ]
     ]
   },
