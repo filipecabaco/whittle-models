@@ -627,6 +627,13 @@
     "repositories"
   ],
   "route": {
+    "about": "listing what's on GitHub: pull requests, issues, CI runs, releases and notifications. Not reviewing, writing or fixing anything",
+    "examples": [
+      "which of my pull requests are still open",
+      "issues assigned to me",
+      "did ci pass on the last push"
+    ],
+    "group": "online",
     "plainly": [
       [
         [
