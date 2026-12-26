@@ -26,6 +26,7 @@ The checks, and the rules for labs, live in Whittle (`whittle models check`, `wh
     adapters/      the pins of adapters shared with models: NAME.json for a model's reader,
                    orchestrator.json for the orchestrator (the weights are release assets)
     large/         recipes for large models: NAME.json, installed with `whittle large add NAME`
+    evals/         eval suites: NAME.json, added with `whittle eval add NAME` (none are shared yet)
     site/          the page, built by CI with `elixir site/build.exs`
 
 Each model is a folder in `models/`, named as the model is. That's the layout `whittle add someone/their-models` reads from any GitHub repository, and that `whittle publish` writes, so this repository is added from the same way as anyone's. It keeps the repository's own files (this README, `listed.json`, `site/`, CI) apart from the models, and it's where the models were in Whittle's own repository, so their history came with them.
@@ -47,14 +48,14 @@ A model says which devices it runs on, in its `model.json`, as `"devices"`: `["m
 
 - **Each device has its own list.** CI writes `index.json` with the Mac's models, as it always did, and `iphone.json` beside it with the iPhone's: https://filipecabaco.github.io/whittle-models/iphone.json. A Mac never sees a model that's only for an iPhone, whatever version of Whittle it has.
 - **A model for an iPhone only says `"format": 2`.** A Whittle from before devices refuses it as too new, so it can't be added to a Mac by its address either. A newer Whittle refuses a model for another device, and says which it's for.
-- **What a phone can read is Whittle's.** An iPhone runs no programs, so a model for one reads what Whittle reads there (battery, storage, memory, network, temperature, screen, sound, uptime, Bluetooth, steps, distance, floors, calendar and reminders), as counts, never what's in anything. The app it runs in reads the phone, and only what the person has allowed.
+- **What a phone can read is Whittle's.** An iPhone runs no programs, so a model for one reads what Whittle reads there, such as its battery, steps, calendar, sleep, photos, lights at home or whether a Focus is on. `whittle guide` lists every one. It gives how many events, reminders or photos there are, never what's in them. The app it runs in reads the phone, and only what the person has allowed.
 
-The models for an iPhone are `iphone`, `iphone-activity` and `iphone-day`. Their tests are what people asked a phone, and the same asked another way. CI scores them by their examples alone; `whittle test NAME` scores them with a small model picking.
+The models only for an iPhone are `iphone`, and `iphone-activity`, `-day`, `-focus`, `-health`, `-home`, `-media`, `-motion`, `-people` and `-photos`. Their tests are what people asked a phone, and the same asked another way. CI scores them by their examples alone; `whittle test NAME` scores them with a small model picking.
 
 ## Proposing a model
 
 1. Write it, and check it with Whittle: `whittle verify models/NAME/`, then `whittle models check .` for all of them, as CI does. `whittle add models/NAME/` and `whittle test NAME` score it with the small models on your Mac.
-2. Open a pull request that adds `models/NAME/`. CI checks it with the latest Whittle, runs its tests.json where no model is needed (the rules for the clock, reminders and curl), and builds the index it would be in. Tests that need a model are skipped, and CI says so.
+2. Open a pull request that adds `models/NAME/`. CI checks it with the latest Whittle, runs its tests.json where no model is needed (the rules for the clock, reminders, curl and maths), and builds the index it would be in. Tests that need a model are skipped, and CI says so.
 3. Once it's merged, CI pins it at that commit and publishes the index.
 
 Or keep it in your own repository: `whittle publish NAME` puts it in your public `whittle-models` repository, with `gh`, asking before each step, and opens a pull request here that lists it in `listed.json`, pinned to your commit. CI downloads it and checks it too.
@@ -93,7 +94,7 @@ To publish one, on the Mac it was taught on:
 
 ## Large models
 
-A recipe in `large/` says how to install a large model with one command, `whittle large add NAME`: which files to download from Hugging Face, pinned to a commit with each file's size and SHA-256, how much memory it needs, and how to run it (context, drafter, sampling). It's data only. Whittle maps each field to llama.cpp's flags itself, and the llama.cpp it runs is pinned in Whittle, never here, so a recipe can't make Whittle run anything else. Whittle checks the Mac, says what it will download and asks first, then checks every file.
+A recipe in `large/` says how to install a large model with one command, `whittle large add NAME`: which files to download from Hugging Face, pinned to a commit with each file's size and SHA-256, how much memory it needs, and how to run it (context, drafter, sampling). It's data only. It runs on llama.cpp, or on splash if it says `"runtime": "splash"`. Whittle maps each field to that program's flags itself, and the llama.cpp and splash it runs are pinned in Whittle, never here, so a recipe can't make Whittle run anything else. Whittle checks the Mac, says what it will download and asks first, then checks every file.
 
 `whittle models check` checks each recipe, and `whittle models pin` puts them in the Mac's `index.json` as `"large"`. A Whittle that doesn't know recipes reads the list as it always did.
 
