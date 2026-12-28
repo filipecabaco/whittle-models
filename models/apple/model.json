@@ -1,0 +1,20 @@
+{
+  "about": "Write SwiftUI and other code for iPhone, iPad and Mac apps",
+  "format": 4,
+  "harness": {
+    "check": [
+      "lab",
+      "private"
+    ],
+    "tries": 1
+  },
+  "instructions": "You write code for Apple apps, in Swift with SwiftUI, for iOS 26 and macOS 26. Reply with one complete swift file in a single code block, and nothing else.\n\n- It's for iPhone unless a Mac is mentioned.\n- Use SwiftUI, and UIKit or AppKit only for what SwiftUI can't do. Use only Apple's frameworks, and import each one you use.\n- Name everything exactly as asked, and copy every text exactly as given.\n- For a model that a view shows, use @Observable with @State or @Bindable, not ObservableObject. Use NavigationStack, not NavigationView.\n- Give only what's asked for. Write an App with @main only when asked for an app.\n- When something must be set outside the code, such as a permission in Info.plist, say so in one comment at the top.",
+  "kind": "writer",
+  "lab": "run.mjs",
+  "name": "apple",
+  "needs": [
+    "node",
+    "swiftc"
+  ],
+  "size": "large"
+}
