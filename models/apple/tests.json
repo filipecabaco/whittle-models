@@ -1,0 +1,17 @@
+[
+  ["a SwiftUI CounterView with a count label and + and - buttons, it can't go below zero. put the logic in an @Observable class CounterModel with count, increment() and decrement()", "let m = CounterModel()\nm.decrement()\nprecondition(m.count == 0)\nm.increment(); m.increment(); m.decrement()\nprecondition(m.count == 1)\n_ = CounterView()"],
+  ["todo list for iphone: TodoStore (observable) with items, add(_ title: String) that ignores blank titles, toggle(_ id:) and a remaining count, and a TodoListView with a text field and swipe to delete", "let s = TodoStore()\ns.add(\"  \")\ns.add(\"Milk\"); s.add(\"Bread\")\nprecondition(s.items.count == 2 && s.remaining == 2)\ns.toggle(s.items[0].id)\nprecondition(s.remaining == 1)\n_ = TodoListView()"],
+  ["a settings screen for ios called SettingsView, with a name field, a notifications toggle and a picker for light, dark or system, all kept with @AppStorage", "_ = SettingsView()"],
+  ["a mac menu bar app called ClockApp that shows the time and has a Quit button", "_ = ClockApp.self"],
+  ["ProfileCard, a view that takes name: String and imageURL: URL?, showing a round image with a placeholder while it loads", "_ = ProfileCard(name: \"Ana\", imageURL: nil)\n_ = ProfileCard(name: \"Bo\", imageURL: URL(string: \"https://example.com/b.png\"))"],
+  ["wrap UITextView for swiftui as GrowingTextView, with a binding to its text", "_ = GrowingTextView(text: .constant(\"hi\"))"],
+  ["a swift data model Book with title, author and finished, and a BookListView that lists the unfinished ones by title and can add one", "let b = Book(title: \"Dune\", author: \"Frank Herbert\", finished: false)\nprecondition(b.title == \"Dune\" && b.finished == false)\n_ = BookListView()"],
+  ["a line chart of daily steps with Swift Charts. DaySteps has date and steps, and StepsChart takes days: [DaySteps]", "_ = StepsChart(days: [DaySteps(date: .now, steps: 4000)])"],
+  ["an iphone app, TabsApp, with two tabs, Home and Profile, each in its own navigation stack", "_ = TabsApp.self"],
+  ["ask for permission and get the current location once on ios: an observable LocationFinder with a location and an error message, and a request() method", "let f = LocationFinder()\nprecondition(f.location == nil)\n_ = f.request"],
+  ["a mac window with a sidebar of folders, a list of notes and the note's text, as NotesView, with made up notes", "_ = NotesView()"],
+  ["a keyboard extension's KeyboardViewController with one row of letter keys, a delete key and the globe key to switch keyboards", "_ = KeyboardViewController.self"],
+  ["a view that loads json from a url and shows loading, the list, or the error with a retry button. the type is User with id and name, and UsersView takes url: URL", "_ = UsersView(url: URL(string: \"https://example.com/users.json\")!)\n_ = try JSONDecoder().decode([User].self, from: Data(\"[{\\\"id\\\": 1, \\\"name\\\": \\\"Ana\\\"}]\".utf8))"],
+  ["schedule a daily local notification at 9 am, as func scheduleDailyReminder(title: String) async throws", "_ = scheduleDailyReminder(title:)"],
+  ["ShakeModifier that shakes a view sideways when a trigger value changes, used as .shake(trigger: attempts)", "_ = Text(\"No\").shake(trigger: 3)"]
+]

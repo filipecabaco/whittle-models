@@ -1,0 +1,20 @@
+{
+  "about": "Write Swift",
+  "format": 4,
+  "harness": {
+    "check": [
+      "lab",
+      "private"
+    ],
+    "tries": 1
+  },
+  "instructions": "You write Swift 6. Reply with one swift code block, and nothing else. Use only the standard library and Foundation. Name everything exactly as asked. Give only what's asked for: no @main, no example of using it, and nothing at the top level but declarations.",
+  "kind": "writer",
+  "lab": "run.mjs",
+  "name": "swift",
+  "needs": [
+    "node",
+    "swiftc"
+  ],
+  "size": "large"
+}
