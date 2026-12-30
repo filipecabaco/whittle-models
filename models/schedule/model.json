@@ -7,7 +7,7 @@
       "own": "jobs"
     },
     {
-      "about": "look something up at a time, or regularly, and tell me",
+      "about": "look something up, or do a task that only looks, at a time or regularly, and tell me",
       "name": "look",
       "own": "jobs"
     },
@@ -21,8 +21,28 @@
       "own": "jobs"
     },
     {
+      "about": "what a scheduled job last said",
+      "name": "last",
+      "own": "jobs"
+    },
+    {
       "about": "cancel a reminder or scheduled job",
       "name": "cancel",
+      "own": "jobs"
+    },
+    {
+      "about": "pause a reminder or scheduled job, keeping it",
+      "name": "pause",
+      "own": "jobs"
+    },
+    {
+      "about": "set a paused job going again",
+      "name": "resume",
+      "own": "jobs"
+    },
+    {
+      "about": "do a scheduled job now",
+      "name": "now",
       "own": "jobs"
     }
   ],
@@ -74,8 +94,37 @@
     [
       "book a meeting",
       "none"
+    ],
+    [
+      "every weekday at 9 summarise what changed in this folder",
+      "look"
+    ],
+    [
+      "every friday at 4pm write up what I committed this week",
+      "look"
+    ],
+    [
+      "what did my morning job say",
+      "last"
+    ],
+    [
+      "pause the standup reminder",
+      "pause"
+    ],
+    [
+      "stop the news job for now",
+      "pause"
+    ],
+    [
+      "resume the friday reminder",
+      "resume"
+    ],
+    [
+      "run the news job now",
+      "now"
     ]
   ],
+  "format": 3,
   "kind": "cli",
   "access": "none",
   "name": "schedule",
@@ -215,7 +264,9 @@
           "what's scheduled",
           "my scheduled",
           "cancel my reminder",
-          "cancel the reminder"
+          "cancel the reminder",
+          "scheduled jobs",
+          "scheduled job"
         ]
       ],
       [
@@ -248,6 +299,53 @@
           "nudge me",
           "let me know",
           "show me"
+        ]
+      ],
+      [
+        [
+          "{again}"
+        ]
+      ],
+      [
+        [
+          "pause",
+          "resume",
+          "unpause",
+          "run",
+          "stop",
+          "cancel",
+          "what did"
+        ],
+        [
+          "scheduled job",
+          "scheduled jobs",
+          "morning job",
+          "evening job",
+          "nightly job",
+          "daily job",
+          "weekly job",
+          "hourly job",
+          "friday job",
+          "monday job",
+          "news job",
+          "reminder",
+          "reminders"
+        ]
+      ],
+      [
+        [
+          "tomorrow at",
+          "tonight at",
+          "in an hour",
+          "tomorrow morning"
+        ],
+        [
+          "check whether",
+          "check if",
+          "look up",
+          "find out",
+          "let me know",
+          "tell me"
         ]
       ]
     ]
